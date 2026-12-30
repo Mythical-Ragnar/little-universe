@@ -1,0 +1,629 @@
+.brand {
+  gap: 3px;
+}
+#moonKey {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-left: -7px;
+  position: relative;
+  touch-action: manipulation;
+}
+#moonKey[data-taps="1"] svg,
+#moonKey[data-taps="2"] svg {
+  filter: drop-shadow(0 0 7px #ffe5ba);
+}
+#moonKey[data-taps="1"]:after,
+#moonKey[data-taps="2"]:after {
+  content: "✦";
+  position: absolute;
+  bottom: -9px;
+  font-size: 12px;
+  color: var(--gold);
+}
+#moonKey[data-taps="2"]:after {
+  content: "✦ ✦";
+}
+.accent {
+  color: var(--gold);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #ffdcaa70;
+  border-radius: 28px;
+  background: #12132d70;
+  min-height: 44px;
+  padding: 8px 18px;
+}
+.accent:hover {
+  background: #ffdcaa1e;
+}
+.progress,
+.garden-path {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 4vw, 24px);
+  flex-wrap: wrap;
+  margin-top: 12px;
+  min-height: 44px;
+}
+.progress .count,
+.garden-path .next {
+  margin: 0;
+}
+#stars .progress + .next {
+  margin-top: 6px;
+}
+#garden .content,
+#stars .content,
+#midnight .content {
+  min-width: 0;
+}
+#garden .flower {
+  perspective: 600px;
+}
+.stalk {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(155px, 26svh, 300px);
+  transform-origin: 50% 100%;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+.flower:nth-child(2) .stalk {
+  height: clamp(180px, 31svh, 350px);
+}
+.garden .flower .stalk svg {
+  height: 100%;
+  width: 100%;
+}
+.corolla,
+.ray,
+.petal,
+.pollen,
+.butterfly,
+.butterfly i {
+  display: block;
+  position: absolute;
+}
+.bud {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  width: min(86%, 18svh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.corolla {
+  inset: 0;
+  perspective: 360px;
+  transform-style: preserve-3d;
+  transform: scale(0.73);
+  transition: transform 0.55s;
+}
+[aria-pressed="true"] .corolla {
+  transform: scale(1);
+}
+.ray {
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.petal {
+  left: 39%;
+  top: 3%;
+  height: 48%;
+  width: 22%;
+  border-radius: 75% 45% 58% 55% / 76% 69% 35% 29%;
+  transform-origin: 50% 100%;
+  transform: rotateX(53deg);
+  background:
+    linear-gradient(86deg, transparent 44%, #fffbdf5e 49%, transparent 54%),
+    radial-gradient(ellipse at 44% 1%, #fff7d8, var(--tint) 31%, var(--shade) 87%);
+  border: 1px solid #ffefd869;
+  box-shadow:
+    inset -4px -5px 8px #62224740,
+    0 2px 8px #1a083845;
+}
+.inside .petal {
+  width: 20%;
+  height: 35%;
+  top: 16%;
+  left: 40%;
+  transform: rotateX(65deg);
+}
+[aria-pressed="true"] .petal {
+  transform: rotateX(4deg);
+}
+[aria-pressed="true"] .inside .petal {
+  transform: rotateX(28deg);
+}
+.pollen {
+  inset: 41%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #fff8c8, #fcb446 60%, #be6123);
+  border: 2px dotted #fff7ce;
+  box-shadow: 0 0 12px 3px #ffde96ab;
+  transform: translateZ(14px);
+}
+[aria-pressed="true"] .pollen {
+  box-shadow: 0 0 24px 7px #ffedafc9;
+}
+.butterfly {
+  top: 45%;
+  left: 47%;
+  width: 24px;
+  height: 25px;
+  opacity: 0;
+  perspective: 80px;
+  filter: drop-shadow(0 0 6px var(--tint));
+}
+.butterfly i {
+  inset: 0 50% 0 0;
+  transform-origin: right center;
+  background: radial-gradient(ellipse at right, #fff5cf, var(--tint) 66%, var(--shade));
+  clip-path: polygon(
+    100% 45%,
+    66% 9%,
+    18% 0,
+    0 17%,
+    13% 48%,
+    49% 56%,
+    14% 74%,
+    35% 100%,
+    77% 85%,
+    100% 56%
+  );
+  animation: beat 0.17s ease-in-out alternate infinite;
+}
+.butterfly i + i {
+  inset: 0 0 0 50%;
+  transform-origin: left center;
+  background: radial-gradient(ellipse at left, #fff5cf, var(--tint) 66%, var(--shade));
+  clip-path: polygon(
+    0 45%,
+    34% 9%,
+    82% 0,
+    100% 17%,
+    87% 48%,
+    51% 56%,
+    86% 74%,
+    65% 100%,
+    23% 85%,
+    0 56%
+  );
+}
+@keyframes beat {
+  from {
+    transform: rotateY(2deg);
+  }
+  to {
+    transform: rotateY(72deg);
+  }
+}
+.deck.favorite {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.deck .special-card {
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+  perspective: 950px;
+}
+.flip-plane {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(0);
+  transition: transform 0.75s cubic-bezier(0.22, 0.7, 0.23, 1);
+}
+.turned .flip-plane {
+  transform: rotateY(180deg);
+}
+.photo-front {
+  padding: 10px 10px 30px;
+  border-radius: 3px;
+  background: #fff2de;
+  backface-visibility: hidden;
+  box-shadow: 0 14px 36px #07061885;
+}
+.special-card:not(.turned) .hand {
+  visibility: hidden;
+  transition: visibility 0s 0.28s;
+}
+@media (max-width: 780px) {
+  .photo-front {
+    padding: 6px 6px 18px;
+  }
+}
+.hand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  position: absolute;
+  inset: 0;
+  padding: 6%;
+  border-radius: 3px;
+  border: 6px double #dfba94;
+  color: #873e46;
+  font: italic 500 clamp(1.22rem, 3.25vw, 2.28rem) / 1.1 var(--poem);
+  text-align: center;
+  text-wrap: balance;
+  background:
+    repeating-linear-gradient(#ffeccc00 0 1.25em, #b677641a 1.25em calc(1.25em + 1px)), #fff1d9;
+  transform: rotateY(180deg) translateZ(1px);
+  backface-visibility: hidden;
+}
+
+#flipHint {
+  position: relative;
+  display: block;
+  margin: -44px auto 4px;
+  width: max-content;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--gold);
+  padding-top: 12px;
+}
+.album-control {
+  position: relative;
+}
+#flipHint:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.album-grid:has(.holding) #flipHint:after {
+  transition: transform 2s linear;
+  transform: scaleX(1);
+}
+.album-control:has(#flipHint:not([hidden])) .caption {
+  padding-bottom: 36px;
+  position: relative;
+}
+.album-control .caption:has(+ #flipHint:not([hidden])) {
+  min-height: 176px;
+}
+.deck.favorite ~ .album-control .next {
+  margin-top: 10px;
+}
+.nightbox {
+  color: var(--cream);
+  text-align: center;
+  width: min(90vw, 420px);
+  padding: 48px clamp(18px, 6vw, 34px) 36px;
+  border: 1px solid #ffdaa263;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 80%, #59386880, transparent 70%),
+    linear-gradient(#0a102999, #131538df),
+    url(scene/sky-tall.webp) center/cover,
+    #111537;
+  box-shadow: 0 10px 80px #02051ccc;
+  max-height: 90dvh;
+}
+.nightbox h2 {
+  font-size: clamp(2.15rem, 8vw, 2.75rem);
+  line-height: 1.09;
+}
+.nightbox p {
+  text-wrap: balance;
+  margin-top: 16px;
+}
+.nightbox .dismiss {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  color: var(--gold);
+}
+.nightbox .accent {
+  margin-top: 22px;
+}
+.moon-art {
+  width: 66px;
+  height: 66px;
+  color: var(--gold);
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 0 14px #ffdfa4a8);
+}
+.signature {
+  font: italic 500 2.1rem var(--poem);
+  color: var(--gold);
+}
+.playfield {
+  height: clamp(152px, 32svh, 310px);
+  position: relative;
+  background: radial-gradient(ellipse, #ff879921, transparent 66%);
+  margin-top: 16px;
+}
+#heart {
+  position: absolute;
+  top: calc(50% - 36px);
+  left: calc(50% - 36px);
+  width: 72px;
+  height: 72px;
+  padding: 9px;
+  touch-action: manipulation;
+  filter: drop-shadow(0 0 13px #ff8ab6cc);
+}
+#reward h2 {
+  margin-top: 16px;
+  outline: none;
+}
+.flight {
+  display: grid;
+  place-items: center;
+  height: clamp(58px, 18svh, 152px);
+  margin-bottom: 15px;
+}
+.lantern {
+  height: 100%;
+  max-height: clamp(58px, 18svh, 152px);
+  filter: drop-shadow(0 0 16px #ffa562a1);
+}
+#wishEntry textarea {
+  margin-top: 20px;
+  font: inherit;
+  color: var(--cream);
+  border-radius: 13px;
+  background: #04082782;
+  border: 1px solid #ffe5b780;
+  width: 100%;
+  padding: 12px;
+  resize: vertical;
+}
+#wishEntry textarea::placeholder {
+  color: #d0cce0;
+}
+#wishEntry p,
+#lock {
+  color: var(--dim);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+#wishEntry p {
+  margin-top: 8px;
+}
+.final-message {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.final-message > div {
+  grid-area: 1/1;
+  transition:
+    opacity 0.65s,
+    visibility 0.65s;
+}
+.final-message [aria-hidden="true"] {
+  visibility: hidden;
+}
+#written {
+  opacity: 0;
+  pointer-events: none;
+  width: 100%;
+}
+.spelled #written {
+  opacity: 1;
+}
+.spelled #greeting {
+  opacity: 0;
+}
+#written svg {
+  width: min(100%, 61svh, 580px);
+  margin: auto;
+  overflow: visible;
+  color: var(--gold);
+  filter: drop-shadow(0 0 5px #ffb579cc);
+}
+#written polyline {
+  fill: none;
+  stroke: #ffdeac;
+  stroke-width: 1.8;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linejoin: round;
+}
+#written g {
+  fill: #fff6cf;
+}
+#written circle,
+#written use {
+  opacity: 0;
+}
+.spelled #written polyline {
+  animation: trace 0.74s var(--wait) ease-out forwards;
+}
+.spelled #written use {
+  animation: glowStar 0.67s var(--wait) ease forwards;
+}
+.spelled #written circle {
+  opacity: 1;
+  transition: opacity 0.75s;
+}
+.spelled #written p {
+  animation: glowStar 0.8s 1.55s both;
+}
+#written p {
+  margin: 22px auto 0;
+  color: var(--cream);
+  font: italic 500 clamp(1.4rem, 4vw, 2rem) / 1.24 var(--poem);
+  max-width: 24em;
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes glowStar {
+  0% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+  }
+}
+.midnight-gifts {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+}
+#lock {
+  margin: 24px auto 0;
+  max-width: 23em;
+  text-wrap: balance;
+}
+@media (max-width: 780px) {
+  .brand {
+    gap: 0;
+  }
+  .stalk {
+    height: clamp(136px, 22svh, 215px);
+  }
+  .flower:nth-child(2) .stalk {
+    height: clamp(163px, 26svh, 255px);
+  }
+  .bud {
+    width: min(98%, 17svh);
+  }
+  .garden-path {
+    gap: 12px;
+  }
+  .garden-path .next,
+  .garden-path .accent {
+    font-size: 0.9rem;
+  }
+  .garden-path .accent {
+    padding-inline: 12px;
+  }
+  .hand {
+    font-size: clamp(1.05rem, 5.8vw, 1.7rem);
+  }
+  #album .album-control:has(#flipHint:not([hidden])) .caption {
+    min-height: 156px;
+  }
+  #garden .reading h3 {
+    font-size: clamp(1.5rem, 7.5vw, 2rem);
+  }
+}
+@media (max-width: 350px) {
+  .brand {
+    font-size: 1.08rem;
+  }
+  header {
+    padding-inline: 12px;
+  }
+  .garden-path {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spelled #written polyline {
+    stroke-dashoffset: 0;
+  }
+  .spelled #written use {
+    opacity: 1;
+  }
+}
+#invitation:focus,
+#midnight:focus {
+  outline: none;
+}
+#midnight .ornament:has(#previewTag:not([hidden])) {
+  gap: 8px;
+  letter-spacing: 0.17em;
+}
+
+#note .signoff strong {
+  font-size: clamp(1.34rem, 6.9vw, 1.9rem);
+}
+
+/* Keep the native modal in the part of the page above the soft keyboard. */
+#skyWish {
+  position: fixed;
+  inset: auto 0;
+  margin: 0 auto;
+  top: calc(var(--wish-top, 0px) + min(100dvh, var(--wish-height, 100dvh)) / 2);
+  transform: translate3d(0, -50%, 0);
+  max-height: calc(min(100dvh, var(--wish-height, 100dvh)) - 16px);
+  background-size: auto, auto, 450px auto, auto;
+  background-position: center;
+  contain: paint;
+  overflow-anchor: none;
+}
+#skyWish .dismiss {
+  z-index: 1;
+}
+#skyWish textarea {
+  display: block;
+  font-size: max(16px, 1rem);
+}
+#skyWish.compact {
+  padding: 12px 18px 16px;
+  border-radius: 22px;
+}
+#skyWish.compact .flight {
+  height: clamp(44px, calc(var(--wish-height) - 265px), 96px);
+  margin-bottom: 3px;
+}
+#skyWish.compact .lantern {
+  max-height: 100%;
+  height: inherit;
+  filter: none;
+}
+#skyWish.compact h2 {
+  font-size: clamp(1.6rem, 7.8vw, 2rem);
+}
+#skyWish.compact textarea {
+  height: clamp(68px, calc(var(--wish-height) - 300px), 94px);
+  line-height: 1.4;
+  padding: 9px 12px;
+  margin-top: 10px;
+  resize: none;
+}
+#skyWish.compact p {
+  margin-top: 7px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+#skyWish.compact .primary,
+#skyWish.compact .accent {
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 9px 20px;
+}
+#skyWish.short:has(#wishEntry:not([hidden])) .flight {
+  display: none;
+}
+#skyWish.short h2 {
+  padding: 0 26px;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+#skyWish.short textarea {
+  height: 58px;
+  padding-block: 5px;
+}
+#skyWish.short .primary {
+  margin-top: 8px;
+}

@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090e25" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="description" content="A New Year's wish for Shri Sakhi." />
+    <title>A Little Universe for Shri Sakhi</title>
+    <link
+      rel="preload"
+      href="fonts/cormorant-500-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style-17.css" />
+    <script defer src="vendor/gsap.min.js"></script>
+    <script defer src="vendor/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="surprises-18.css" />
+    <link rel="stylesheet" href="cinema.css" />
+    <script defer src="universe-19.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <defs>
+        <path id="spark" d="M0-13C1-3 2-1 10 0 2 1 1 3 0 13-1 3-2 1-10 0-2-1-1-3 0-13Z" />
+        <symbol id="moon" viewBox="0 0 40 40">
+          <path
+            d="M24 4a16 16 0 1 0 11 23A15 15 0 0 1 24 4Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <use href="#spark" transform="translate(28 14) scale(.56)" />
+          <use href="#spark" transform="translate(36 5) scale(.25)" />
+        </symbol>
+        <symbol id="mail" viewBox="0 0 24 24">
+          <g stroke="currentColor" stroke-width="1.55" fill="none" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <path d="m3 7 8 6q1 .75 2 0l8-6" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="scenery" aria-hidden="true">
+      <picture class="plane sky"
+        ><source media="(max-aspect-ratio: 4/5)" srcset="scene/sky-tall.webp" />
+        <img src="scene/sky.webp" alt="" fetchpriority="high"
+      /></picture>
+      <div class="nebula"></div>
+      <div class="cirrus"></div>
+      <canvas id="night"></canvas>
+      <div class="moonDisc"></div>
+      <div class="vapour"></div>
+      <div class="newDawn"></div>
+      <canvas id="rockets"></canvas>
+      <div id="pilgrim" hidden><i></i></div>
+      <div class="terrain">
+        <picture class="plane peaks"
+          ><source media="(max-aspect-ratio: 4/5)" srcset="scene/peaks-tall.webp" />
+          <img src="scene/peaks.webp" alt=""
+        /></picture>
+        <div class="mist"></div>
+        <picture class="plane forest"
+          ><source media="(max-aspect-ratio: 4/5)" srcset="scene/forest-tall.webp" />
+          <img src="scene/forest.webp" alt=""
+        /></picture>
+        <canvas id="fireflies"></canvas>
+        <div class="lake">
+          <picture class="plane water"
+            ><source media="(max-aspect-ratio: 4/5)" srcset="scene/water-tall.webp" />
+            <img src="scene/water.webp" alt="" /></picture
+          ><canvas id="lakeGl" hidden></canvas><canvas id="ripples"></canvas>
+        </div>
+      </div>
+      <picture class="plane shore"
+        ><source media="(max-aspect-ratio: 4/5)" srcset="scene/shore-tall.webp" />
+        <img src="scene/shore.webp" alt=""
+      /></picture>
+      <div id="dusk"></div>
+      <div class="firs f1"></div>
+      <div class="firs f2"></div>
+    </div>
+    <header>
+      <div class="brand">
+        <button
+          id="moonKey"
+          aria-label="Tap the moon three times for a secret"
+          aria-haspopup="dialog"
+        >
+          <svg aria-hidden="true"><use href="#moon" /></svg></button
+        ><a href="#invitation">A Little Universe</a>
+      </div>
+      <div class="sound-controls">
+        <button
+          hidden
+          id="scoreToggle"
+          aria-label="Turn music off, keep nature sounds"
+          aria-pressed="true"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 17V6l11-2v11M9 10l11-2" />
+            <ellipse cx="6" cy="17.5" rx="3" ry="2.5" />
+            <ellipse cx="17" cy="15.5" rx="3" ry="2.5" />
+            <path class="muteLine" d="M3 2L22 22" />
+          </svg>
+        </button>
+        <button id="sound" aria-pressed="false" aria-label="Turn sound on">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+          ><span id="soundText">Sound off</span>
+        </button>
+      </div>
+    </header>
+    <button hidden id="meteor" aria-label="Catch the shooting star">
+      <svg viewBox="-19 -19 38 38"><use href="#spark" /></svg>
+    </button>
+    <nav aria-label="Story chapters"></nav>
+    <main>
+      <section id="invitation" aria-label="Invitation" tabindex="-1">
+        <div class="hero">
+          <div
+            class="orbit"
+            role="button"
+            tabindex="0"
+            aria-label="Hold the portrait to discover a heart"
+          >
+            <div class="float">
+              <div class="planet">
+                <svg viewBox="-220 -150 440 300" class="rings" aria-hidden="true">
+                  <g fill="none" stroke="currentColor">
+                    <circle r="118" opacity=".85" stroke-width=".85" />
+                    <circle r="127" stroke-dasharray="1.2 5.7" opacity=".73" stroke-width="1.3" />
+                  </g>
+                  <use href="#spark" transform="translate(-32 -115) scale(1.12)" />
+                  <use href="#spark" x="119" y="0" />
+                  <circle cx="-84" cy="84" r="3" />
+                  <circle cx="-109" cy="-48" r="2.4" />
+                  <use href="#spark" x="162" y="-87" />
+                  <use href="#spark" x="-177" y="68" />
+                  <use href="#spark" transform="translate(-155 -68) scale(.65)" />
+                  <circle cx="194" cy="47" r="2" />
+                  <circle cx="-189" cy="-13" r="2.7" />
+                </svg>
+                <div aria-hidden="true" class="rail outer">
+                  <div class="incline">
+                    <div class="runner">
+                      <svg viewBox="0 0 400 400" class="track">
+                        <defs>
+                          <linearGradient id="gleam0" x1="0" x2="1" y1="0" y2=".3">
+                            <stop stop-color="#ffdaa2" stop-opacity=".35" />
+                            <stop offset=".42" stop-color="#ffc6b3" stop-opacity=".58" />
+                            <stop offset=".82" stop-color="#fff6e8" />
+                            <stop offset="1" stop-color="#ffdaa2" stop-opacity=".57" />
+                          </linearGradient>
+                        </defs>
+                        <circle
+                          cx="200"
+                          cy="200"
+                          r="199"
+                          stroke="url(#gleam0)"
+                          stroke-width="1.7"
+                          fill="none"
+                        />
+                        <path
+                          d="M 372.34 100.5 A 199 199 0 0 1 399 200"
+                          fill="none"
+                          stroke="url(#gleam0)"
+                          stroke-width="2.6"
+                        />
+                      </svg>
+                      <i class="moonlet"></i><i class="moonlet minor"></i
+                      ><i class="moonlet mote"></i><i class="moonlet mote echo"></i>
+                    </div>
+                  </div>
+                </div>
+                <div aria-hidden="true" class="rail inner">
+                  <div class="incline">
+                    <div class="runner">
+                      <svg viewBox="0 0 400 400" class="track">
+                        <defs>
+                          <linearGradient id="gleam1" x1="0" x2="1" y1="0" y2=".3">
+                            <stop stop-color="#ffdaa2" stop-opacity=".35" />
+                            <stop offset=".42" stop-color="#ffc6b3" stop-opacity=".58" />
+                            <stop offset=".82" stop-color="#fff6e8" />
+                            <stop offset="1" stop-color="#ffdaa2" stop-opacity=".57" />
+                          </linearGradient>
+                        </defs>
+                        <circle
+                          cx="200"
+                          cy="200"
+                          r="199"
+                          stroke="url(#gleam1)"
+                          stroke-width="1.7"
+                          fill="none"
+                        />
+                        <path
+                          d="M 372.34 100.5 A 199 199 0 0 1 399 200"
+                          fill="none"
+                          stroke="url(#gleam1)"
+                          stroke-width="2.6"
+                        />
+                      </svg>
+                      <i class="moonlet"></i><i class="moonlet minor"></i
+                      ><i class="moonlet mote"></i><i class="moonlet mote echo"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="bezel" aria-hidden="true"></div>
+                <div class="rim" aria-hidden="true"></div>
+                <div class="portrait">
+                  <img
+                    src="photos/golden.webp"
+                    width="1536"
+                    height="1152"
+                    fetchpriority="high"
+                    alt="Sakhi smiling in green and gold"
+                  />
+                </div>
+              </div>
+            </div>
+            <svg class="wish-star" viewBox="-22 -22 44 44" aria-hidden="true">
+              <use href="#spark" />
+            </svg>
+          </div>
+          <div class="hero-copy">
+            <p class="kicker ornament">New Year 2027</p>
+            <h1>For <em>Shri Sakhi</em></h1>
+            <p class="subtitle">I saved a little piece of the sky for you.</p>
+            <a class="primary" href="#stars"
+              ><svg aria-hidden="true"><use href="#mail" /></svg>Open your surprise</a
+            >
+          </div>
+        </div>
+        <a class="scroll" href="#stars" aria-label="Scroll to the constellation"
+          ><span>Scroll to explore</span
+          ><svg viewBox="0 0 30 18" aria-hidden="true">
+            <path d="m5 3 10 9L25 3" stroke="currentColor" stroke-width="1.4" fill="none" /></svg
+        ></a>
+      </section>
+      <section id="stars" aria-label="Constellation">
+        <div class="constellation-stage">
+          <div class="content">
+            <h2>Five things <em>I notice</em></h2>
+            <p class="hint">Tap a star to read what’s tucked inside.</p>
+            <div class="star-map">
+              <svg
+                class="sky-chart"
+                viewBox="0 0 600 190"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="chart-ink">
+                    <stop stop-color="#ffdaa2" stop-opacity="0" />
+                    <stop offset=".5" stop-color="#ffdaa2" stop-opacity=".42" />
+                    <stop offset="1" stop-color="#ffdaa2" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#chart-ink)" stroke-width=".9">
+                  <path d="M-50 158 Q 290 -70 650 93" />
+                  <path d="M-30 80 Q 315 266 630 46" />
+                  <path d="M-30 88 Q 315 274 630 54" stroke-dasharray="1 7" stroke-width="2" />
+                </g>
+              </svg>
+              <svg
+                class="threads"
+                viewBox="0 0 600 190"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              ></svg>
+            </div>
+            <div id="thought" class="reading" aria-live="polite" aria-atomic="true"></div>
+            <div class="progress">
+              <div id="starCount" class="count" role="status">0 of 5 found</div>
+              <button hidden id="playHeart" class="accent" aria-haspopup="dialog">
+                ♡ Catch the heart
+              </button>
+            </div>
+            <a class="next" href="#garden">Visit the garden</a>
+          </div>
+        </div>
+      </section>
+      <section id="garden" aria-label="Garden of wishes">
+        <div class="content">
+          <h2>A garden <em>of wishes</em></h2>
+          <p class="hint">Touch a flower to see it bloom.</p>
+          <div class="garden"></div>
+          <div id="wish" class="reading" aria-live="polite"></div>
+          <div class="garden-path">
+            <button class="accent" id="makeWish" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" width="17" height="20" aria-hidden="true">
+                <path
+                  d="M7 3Q12 1 17 3Q22 8 16 18H8Q2 8 7 3ZM8 18Q12 16 16 18M12 20V23M12 4Q9 9 12 16Q15 9 12 4"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.35"
+                /></svg
+              >Make a wish</button
+            ><a class="next" href="#album">Turn to the photos</a>
+          </div>
+        </div>
+      </section>
+      <section id="album" aria-label="Photo album">
+        <div class="album-grid">
+          <div class="album-heading">
+            <p class="kicker">The little moments</p>
+            <h2>Five sides <em>of Sakhi</em></h2>
+          </div>
+          <div
+            class="deck"
+            role="group"
+            aria-label="Swipe or use the photos to change the portrait"
+          ></div>
+          <div class="album-control">
+            <div class="caption" aria-live="polite"></div>
+            <button id="flipHint" hidden aria-pressed="false">Hold the photo for 2 seconds</button>
+            <div class="thumbs" role="group" aria-label="Choose a photograph"></div>
+            <a class="next" href="#letter">There’s a letter for you</a>
+          </div>
+        </div>
+      </section>
+      <section id="letter" aria-label="Letter">
+        <div class="content">
+          <button id="envelope" aria-label="Open your private note" aria-haspopup="dialog">
+            <span class="paper"
+              >Shri Sakhi<span class="crease"><i></i></span></span
+            ><span class="fold"></span><span class="flap"></span
+            ><span class="wax left-seal" aria-hidden="true">S</span
+            ><span class="wax right-seal" aria-hidden="true">S</span>
+          </button>
+          <h2>Between <em>you and me</em></h2>
+          <p class="hint">Save this one for a moment to yourself.</p>
+          <button id="read" class="primary" aria-haspopup="dialog">Unseal the letter</button>
+          <a class="next" href="#midnight">Skip to midnight</a>
+        </div>
+      </section>
+      <section id="midnight" aria-label="New Year" tabindex="-1">
+        <div class="content">
+          <p class="kicker ornament"><span hidden id="previewTag">Preview · </span>2027</p>
+          <div class="final-message" aria-live="polite">
+            <div id="greeting">
+              <h2>Happy New Year,<br /><em>Sakhi!</em></h2>
+              <p class="hint">Here’s to the stories you’ll have to tell this time next year.</p>
+            </div>
+            <div id="written" aria-hidden="true">
+              <svg viewBox="0 0 482 125" role="img" aria-label="Sakhi written in the stars"></svg>
+              <p class="hint">Out of all the people I could have met, I’m really glad I met you.</p>
+            </div>
+          </div>
+          <div id="time" role="timer" aria-label="Until midnight on January 1, 2027 in India"></div>
+          <button id="celebrate" class="primary">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><use href="#spark" /></svg>Light up the
+            sky
+          </button>
+          <div class="midnight-gifts" aria-live="polite">
+            <p id="lock">More surprises unlock on 1 Jan at midnight IST.</p>
+            <button hidden id="ps" class="next" aria-haspopup="dialog">
+              One last private note
+            </button>
+            <button hidden id="hear" class="accent" aria-pressed="false">Listen to my wish</button>
+          </div>
+          <button id="lastStar" hidden aria-label="One more star" aria-haspopup="dialog">
+            <svg viewBox="-23 -23 46 46"><use href="#spark" /></svg>
+          </button>
+          <a href="#invitation" class="replay">Start again</a>
+        </div>
+      </section>
+    </main>
+    <canvas id="fire" aria-hidden="true"></canvas>
+    <dialog id="note" aria-labelledby="salutation">
+      <form method="dialog">
+        <button class="close" aria-label="Close note" autofocus>×</button>
+      </form>
+      <article>
+        <div id="long">
+          <span class="letter-date">A note for the New Year</span>
+          <h2 id="salutation">Dear Shri Sakhi,</h2>
+          <p>
+            I like who I am when I'm around you. Even when the world feels loud, being with you
+            somehow makes it quieter. I notice how much you care, the kindness in your heart, and
+            the little things you do without even realising how much they mean to me.
+          </p>
+          <p>
+            We don't have to figure out everything right now. I don't want to give this feeling a
+            deadline or ask it to become something before we're ready. I just want you to know that
+            what I feel is real, and I genuinely appreciate you.
+          </p>
+          <p>
+            Whatever 2027 brings, I hope it gives you peace, laughter, and the freedom to be exactly
+            who you are.
+          </p>
+          <p class="signoff">Happy New Year, Sakhi.<br /><strong>Yours Ajeeb sa ladka</strong> <span>♡</span></p>
+        </div>
+        <div id="short" hidden>
+          <p class="confession">One last confession, Sakhi: I really, really like you. ♡</p>
+        </div>
+      </article>
+    </dialog>
+    <dialog class="nightbox" id="secret" aria-labelledby="moonTitle">
+      <form method="dialog">
+        <button aria-label="Close moon secret" class="dismiss" autofocus>×</button>
+      </form>
+      <svg class="moon-art" aria-hidden="true"><use href="#moon" /></svg>
+      <h2 id="moonTitle">Between us <em>and the moon</em></h2>
+      <p>I gave you a nickname, and somehow it became my favourite word.</p>
+      <p class="signature">Sakhi ♡</p>
+    </dialog>
+    <dialog class="nightbox" id="game" aria-labelledby="gameTitle">
+      <form method="dialog">
+        <button aria-label="Close game" class="dismiss" autofocus>×</button>
+      </form>
+      <div id="chase">
+        <h2 id="gameTitle">Catch <em>the heart</em></h2>
+        <p id="score" role="status">Tap it three times for a surprise.</p>
+        <div class="playfield">
+          <button id="heart" aria-label="Catch the floating heart">
+            <svg viewBox="-27 -27 54 54" aria-hidden="true">
+              <defs>
+                <radialGradient id="ruby" cx=".35" cy=".22" r=".85">
+                  <stop stop-color="#ffe4c4" />
+                  <stop offset=".55" stop-color="#ff91a0" />
+                  <stop offset="1" stop-color="#c33b75" />
+                </radialGradient>
+              </defs>
+              <path
+                fill="url(#ruby)"
+                stroke="#ffd2b9"
+                d="M0 21C-5 17-23 5-23-7C-23-22-6-25 0-13C7-25 23-22 23-7C23 5 5 17 0 21Z"
+              />
+              <path
+                d="M-17-8Q-16-14-10-14"
+                stroke="#fff6e4"
+                stroke-width="2.3"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div hidden id="reward">
+        <p class="kicker">Three out of three</p>
+        <h2 tabindex="-1">A well-earned <em>victory.</em></h2>
+        <p>I’d ask for a rematch, but I’m pretty sure my heart is on your side.</p>
+        <button class="accent" id="again">Play again</button>
+      </div>
+    </dialog>
+    <dialog class="nightbox" id="skyWish" aria-labelledby="wishTitle">
+      <form method="dialog">
+        <button aria-label="Close wish" class="dismiss" autofocus>×</button>
+      </form>
+      <div class="flight" aria-hidden="true">
+        <svg class="lantern" viewBox="0 0 100 142">
+          <defs>
+            <linearGradient id="silk" x2="0" y2="1">
+              <stop stop-color="#cb4e59" />
+              <stop offset=".44" stop-color="#ff9662" />
+              <stop offset="1" stop-color="#ffe59c" />
+            </linearGradient>
+            <radialGradient id="wick" cy=".8" r=".67">
+              <stop stop-color="#fffbd1" />
+              <stop offset=".47" stop-color="#ffcf70" stop-opacity=".82" />
+              <stop offset="1" stop-color="#ffac69" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <path
+            fill="url(#silk)"
+            d="M17 17Q50 4 83 17C103 47 87 83 72 113Q50 120 28 113C13 83-3 47 17 17Z"
+          />
+          <path
+            id="shell"
+            d="M17 17Q50 4 83 17C103 47 87 83 72 113Q50 120 28 113C13 83-3 47 17 17Z"
+            fill="url(#wick)"
+            stroke="#ffc693"
+          />
+
+          <path
+            d="M17 17Q50 30 83 17M32 14Q16 48 39 114M68 14Q84 48 61 114M50 13V106"
+            stroke="#ac5437"
+            fill="none"
+            opacity=".49"
+          />
+          <ellipse
+            cx="50"
+            cy="113"
+            rx="22"
+            ry="5"
+            fill="#b7553a"
+            stroke="#ffe9ae"
+            stroke-width="2"
+          />
+          <path d="M50 114Q42 111 50 94Q59 111 50 114" fill="#fffad2" />
+          <use href="#spark" x="50" y="57" fill="#fffbdb" />
+        </svg>
+      </div>
+      <h2 id="wishTitle">A wish <em>of your own</em></h2>
+      <form id="wishEntry" autocomplete="off">
+        <textarea
+          required
+          maxlength="180"
+          aria-label="Your private wish"
+          placeholder="This year, I hope…"
+          rows="3"
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+        <p>Only you can see it. It disappears when you let go.</p>
+        <button class="primary" type="submit">Release the lantern</button>
+      </form>
+      <div id="released" hidden role="status">
+        <p>Somewhere above that lake, a little light is carrying your wish.</p>
+        <button class="accent" id="wishAgain">Make another wish</button>
+      </div>
+    </dialog>
+    <dialog class="nightbox" id="starlight" aria-labelledby="skySecret">
+      <form method="dialog">
+        <button aria-label="Close star message" class="dismiss" autofocus>×</button>
+      </form>
+      <svg class="moon-art" viewBox="-26 -26 52 52" aria-hidden="true"><use href="#spark" /></svg>
+      <h2 id="skySecret"></h2>
+      <p id="starWords"></p>
+    </dialog>
+    <audio preload="none" id="voice"></audio>
+    <audio preload="none" id="firecrackers" src="firecrackers.mp3"></audio>
+    <audio loop preload="none" id="music" src="soundtrack.mp3"></audio>
+  </body>
+</html>
